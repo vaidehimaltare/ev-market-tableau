@@ -34,7 +34,7 @@ The EV industry is growing fast. Manufacturers, analysts and policymakers need t
 ## Links
 
 - **Tableau Public:** https://public.tableau.com/app/profile/vaidehi.maltare8445/viz/e_v/EVInsights
-- **Demo video:** https://drive.google.com/file/d/1iJydij2xqQyMHJD-OhK_eX0AP8yrLkKy/view?usp=drive_link
+- **Demo video:** https://drive.google.com/file/d/14CRIkgViL7Sjg6CYCxVH10iXj3E6saY7/view?usp=sharing
 
 ## How to Run the Flask Website
 
