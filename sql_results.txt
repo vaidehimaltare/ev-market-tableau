@@ -1,0 +1,109 @@
+=== 1. Total rows ===
+SQL: SELECT COUNT(*) AS total_rows FROM ev_market_train
+total_rows
+200000
+
+=== 2. Sales by category ===
+SQL: SELECT category, SUM(annual_sales_units) AS total_sales FROM ev_market_train GROUP BY category ORDER BY total_sales DESC
+category | total_sales
+Two-Wheeler Scooter | 174615722.0
+Hatchback | 154913963.0
+Compact SUV | 153423011.0
+Sedan | 153351587.0
+Three-Wheeler | 133134035.0
+Crossover | 132304173.0
+Micro City Car | 115413538.0
+Luxury Sedan | 115272864.0
+Full-size SUV | 114667715.0
+Van / MPV | 97658601.0
+Luxury SUV | 95909210.0
+Sports Car | 73955673.0
+Electric Truck | 12923461.0
+Pickup Truck | 12811256.0
+Electric Bus | 10349152.0
+
+=== 3. Top 10 manufacturers ===
+SQL: SELECT manufacturer, SUM(annual_sales_units) AS total_sales FROM ev_market_train GROUP BY manufacturer ORDER BY total_sales DESC LIMIT 10
+manufacturer | total_sales
+AmpereWorks | 9453209.0
+CircuitWorks | 8919177.0
+MomentumMobility | 8778501.0
+SurgeDynamics | 8763611.0
+TerraMotors | 8746119.0
+AmpereDynamics | 8721216.0
+VoltMobility | 8718601.0
+CurrentMotors | 8711573.0
+WattWheels | 8689635.0
+CircuitRides | 8658233.0
+
+=== 4. Battery type share ===
+SQL: SELECT battery_type, SUM(annual_sales_units) AS total_sales FROM ev_market_train GROUP BY battery_type ORDER BY total_sales DESC
+battery_type | total_sales
+NMC | 524128656.0
+LFP | 496050117.0
+NCA | 267213157.0
+Sodium-Ion | 153272251.0
+Solid-State | 110039780.0
+
+=== 5. Sales by manufacturing country ===
+SQL: SELECT manufacturing_country, SUM(annual_sales_units) AS total_sales FROM ev_market_train GROUP BY manufacturing_country ORDER BY total_sales DESC
+manufacturing_country | total_sales
+India | 159239271.0
+China | 158514269.0
+Vietnam | 157312671.0
+UK | 156661546.0
+USA | 155268324.0
+South Korea | 155256471.0
+France | 154989316.0
+Germany | 153722278.0
+Sweden | 151407797.0
+Japan | 148332018.0
+
+=== 6. Average range and rating by category ===
+SQL: SELECT category, ROUND(AVG(range_km), 1) AS avg_range_km, ROUND(AVG(customer_rating), 2) AS avg_rating FROM ev_market_train GROUP BY category ORDER BY avg_range_km DESC
+category | avg_range_km | avg_rating
+Luxury Sedan | 550.6 | 4.09
+Luxury SUV | 524.8 | 4.09
+Full-size SUV | 474.6 | 4.09
+Sedan | 429.6 | 4.09
+Crossover | 395.1 | 4.08
+Pickup Truck | 390.7 | 4.1
+Sports Car | 375.5 | 4.09
+Compact SUV | 369.4 | 4.09
+Van / MPV | 319.6 | 4.09
+Hatchback | 279.7 | 4.09
+Electric Bus | 269.8 | 4.08
+Electric Truck | 225.6 | 4.09
+Micro City Car | 150.2 | 4.09
+Three-Wheeler | 130.3 | 4.09
+Two-Wheeler Scooter | 105.0 | 4.09
+
+=== 7. Sales by market region ===
+SQL: SELECT market_region, SUM(annual_sales_units) AS total_sales FROM ev_market_train GROUP BY market_region ORDER BY total_sales DESC
+market_region | total_sales
+South Asia | 223970101.0
+Latin America | 223421029.0
+North America | 222762317.0
+Middle East | 221241595.0
+Asia Pacific | 221059464.0
+Africa | 220706216.0
+Europe | 217543239.0
+
+=== 8. Range per kWh by category ===
+SQL: SELECT category, ROUND(AVG(range_km) / AVG(battery_capacity_kwh), 2) AS range_per_kwh FROM ev_market_train GROUP BY category ORDER BY range_per_kwh DESC
+category | range_per_kwh
+Two-Wheeler Scooter | 31.34
+Three-Wheeler | 15.82
+Hatchback | 7.36
+Micro City Car | 7.15
+Sedan | 6.94
+Compact SUV | 6.72
+Crossover | 6.48
+Luxury Sedan | 6.11
+Luxury SUV | 4.56
+Full-size SUV | 4.52
+Sports Car | 4.48
+Van / MPV | 4.26
+Pickup Truck | 3.12
+Electric Truck | 1.0
+Electric Bus | 0.9
